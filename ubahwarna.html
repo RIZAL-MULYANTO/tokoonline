@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body id="body">
+    <p id="paragraf">Cyzzu Berubah Warnaaaaaaaa</p>
+    <button onclick="coba()">pink</button>
+    <button onclick="coba2()">lightblue</button>
+    <p onmouseenter="coba2()" onmouseleave="coba()">cihuyyyyy</p>
+    <script>
+        body = document.getElementById("body");
+        paragraf = document.getElementById("paragraf");
+        coba = () => {
+            body.style.backgroundColor = "pink";
+            paragraf.style.fontSize = "50px";
+            paragraf.style.Color = "white";
+        };
+        coba2 = () => {
+            body.style.backgroundColor = "lightblue";
+            paragraf.style.fontSize = "20px";
+        };
+    </script>
+</body>
+</html>

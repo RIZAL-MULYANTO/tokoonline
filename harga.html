@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+         <link href="cyzzu.css" rel="stylesheet">
+    </head>
+    <body>
+        <h1>CYZZU DELER </h1>
+        <div class="container">
+            <div id="card-list"></div>
+            <div class="saldo" id="saldo"></div> 
+        </div>
+    <script>
+        const produk = [
+            {
+                nama: "LAMBORGHINI",
+                harga: 25000000000000,
+                gambar: "veneno.jpg"
+            },
+            {
+                nama: "lamborghini aventador",
+                harga: 2600000000000000,
+                gambar: "lambo.avif"
+            },
+            {
+                nama: "lambo",
+                harga: 200000000000000,
+                gambar: "lambo1.jpg"
+            },
+            {
+                nama: "lamboo",
+                harga: 2097787878787,
+                gambar: "veneno.jpg"
+            },
+            {
+                nama: "lambo mahal",
+                harga: 20000,
+                gambar: "veneno.jpg"
+            },
+            {
+                nama: "lambo",
+                harga: 25000000000008,
+                gambar: "lambo1.jpg"
+            },
+            {
+                nama: "lambooo",
+                harga: 333300000000,
+                gambar: "lambo1.jpg"
+            },
+            {
+                nama: "veneno",
+                harga: 350000000000,
+                gambar: "veneno.jpg"
+            }
+        ];
+
+        let saldo = 10000000000000000000;
+        
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
+        }
+
+        document.getElementById("card-list").innerHTML = produk.map((item, index) => {
+            return `
+            <div class="card">
+                <img src="${item.gambar}"/>
+                <div class="card-body">
+                    <h2>${item.nama}</h2>
+                    <h3 style="color: red">${formatRupiah(item.harga)}</h3>
+                    <button class="btn btn-primary" data-index="${index}" data-harga="${item.harga}">Beli</button>
+                    </div>
+                </div>
+                    `;
+        }).join("");
+        
+        const beli = document.querySelectorAll(".btn-primary");
+        beli.forEach((button) => {
+            button.addEventListener("click", () => {
+                const index = button.getAttribute("data-index");
+                const harga = produk[index].harga;
+                if (saldo >= harga) {
+                    saldo -= harga;
+                    document.getElementById("saldo").textContent = `Saldo: ${formatRupiah(saldo)}`;
+                    alert(`Anda membeli ${produk[index].nama} seharga ${formatRupiah(harga)}. Sisa saldo: ${formatRupiah(saldo)}`);
+                } else {
+                    alert("Saldo tidak cukup untuk membeli produk ini.");
+                }
+            });
+        });
+                    
+    </script>
+    </body> 
+</html>
